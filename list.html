@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>蛇の巫女 カード帳（詳細）</title>
 <meta name="description" content="Slay the Spire 2 のMOD「蛇の巫女」の全カードのイラストと効果。">
+<link rel="alternate" hreflang="ja" href="list.html">
+<link rel="alternate" hreflang="en" href="en/list.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh/list.html">
 <style>
 /* 飾らないカード一覧。端末の標準フォント、黒地固定（白はユーザーが見づらいと判断）、絵と文字だけ */
 :root{
@@ -17,15 +20,20 @@ html,body{background:var(--bg)}
 html{font-size:125%}
 @media (max-width:480px){html{font-size:106.25%}}
 body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+html:lang(zh-Hans) body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
 h1{margin:0;font-size:1.5rem}
 .lead{margin:4px 0 0;font-size:.85rem;color:var(--sub)}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .pages{display:flex;gap:4px;font-size:.85rem}
 .pages a{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:4px}
 .pages a[aria-current="page"]{color:var(--bg);background:var(--text);border-color:var(--text)}
+.langs{display:flex;gap:10px;font-size:.8rem}
+.langs a{color:var(--sub)}
+.langs a[aria-current="true"]{color:var(--text);text-decoration:none;font-weight:600}
 .up{color:var(--up)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:16px;padding-block:10px;border-bottom:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
@@ -58,8 +66,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <body>
 <div class="wrap">
 <div class="top">
-  <div><h1>蛇の巫女 カード帳</h1><p class="lead">Slay the Spire 2 MOD v0.9.6・全89枚・2026-11-29 更新</p></div>
+  <div><h1>蛇の巫女 カード帳</h1><p class="lead">Slay the Spire 2 MOD v1.0.1・全89枚・2026-12-08 更新</p></div>
+  <div class="navs">
+  <nav class="langs" aria-label="言語"><a href="list.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="en/list.html" hreflang="en" lang="en">English</a><a href="zh/list.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
   <nav class="pages" aria-label="ページ"><a href="./">並べて見る</a><a href="list.html" aria-current="page">詳細</a></nav>
+  </div>
 </div>
 <nav class="bar" aria-label="絞り込み">
   <div class="tabs" id="fr"><button type="button" data-v="all" aria-pressed="true">すべて</button><button type="button" data-v="basic" aria-pressed="false">基本</button><button type="button" data-v="common" aria-pressed="false">コモン</button><button type="button" data-v="uncommon" aria-pressed="false">アンコモン</button><button type="button" data-v="rare" aria-pressed="false">レア</button><button type="button" data-v="ancient" aria-pressed="false">エンシェント</button><button type="button" data-v="status" aria-pressed="false">状態異常</button></div>
@@ -788,9 +799,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var cards=[].slice.call(document.querySelectorAll(".card"));
   var secs=[].slice.call(document.querySelectorAll(".sec"));
   function apply(){
-    var n=0,q=st.q.trim();
+    var n=0,q=st.q.trim().toLowerCase();
     cards.forEach(function(c){
-      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.indexOf(q)>=0||c.dataset.text.indexOf(q)>=0);
+      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.toLowerCase().indexOf(q)>=0||c.dataset.text.toLowerCase().indexOf(q)>=0);
       c.hidden=!ok; if(ok)n++;
     });
     secs.forEach(function(s){s.hidden=!s.querySelector(".card:not([hidden])");});

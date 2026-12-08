@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蛇之巫女 卡牌图鉴（详细）</title>
+<meta name="description" content="Slay the Spire 2 模组「蛇之巫女」全部卡牌的插画与效果。">
+<link rel="alternate" hreflang="ja" href="../list.html">
+<link rel="alternate" hreflang="en" href="../en/list.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/list.html">
+<style>
+/* 飾らないカード一覧。端末の標準フォント、黒地固定（白はユーザーが見づらいと判断）、絵と文字だけ */
+:root{
+  --bg:#161616; --text:#e6e6e6; --sub:#9a9a9a; --line:#2e2e2e; --chip:#232323; --up:#8cc49a; --attack:#d99289; --skill:#93afd4; --power:#b8a0d4;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+html{font-size:125%}
+@media (max-width:480px){html{font-size:106.25%}}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+html:lang(zh-Hans) body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+h1{margin:0;font-size:1.5rem}
+.lead{margin:4px 0 0;font-size:.85rem;color:var(--sub)}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pages{display:flex;gap:4px;font-size:.85rem}
+.pages a{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:4px}
+.pages a[aria-current="page"]{color:var(--bg);background:var(--text);border-color:var(--text)}
+.langs{display:flex;gap:10px;font-size:.8rem}
+.langs a{color:var(--sub)}
+.langs a[aria-current="true"]{color:var(--text);text-decoration:none;font-weight:600}
+.up{color:var(--up)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:16px;padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#q{font:inherit;font-size:.85rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 8px;min-width:0;flex:1 1 160px;max-width:240px}
+.shown{font-size:.8rem;color:var(--sub);margin-left:auto}
+.sec{margin-top:28px}
+.sec h2{margin:0 0 4px;font-size:1.1rem}
+.noart{display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:.75rem;aspect-ratio:250/190}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{font-size:.8rem;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;background:var(--chip);border:1px solid var(--line);color:var(--text)}
+.tag.t-attack{color:var(--attack);border-color:currentColor}.tag.t-skill{color:var(--skill);border-color:currentColor}.tag.t-power{color:var(--power);border-color:currentColor}
+.note{font-size:.78rem;color:var(--sub)}
+.foot{margin-top:40px;font-size:.75rem;color:var(--sub)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+.card{display:grid;grid-template-columns:200px 1fr;gap:18px;padding-block:16px;border-bottom:1px solid var(--line)}
+.card img,.card .noart{width:200px;height:auto;aspect-ratio:250/190;object-fit:cover;object-position:50% 30%;border-radius:3px;display:block}
+.info{min-width:0}
+.card h3{margin:0;font-size:1rem}
+.yomi{margin-left:10px;font-size:.78rem;font-weight:400;color:var(--sub)}
+.card .meta{margin:4px 0 2px}
+.fx{margin:4px 0 0;font-size:.92rem}
+@media (max-width:480px){.card{grid-template-columns:110px 1fr;gap:12px}.card img,.card .noart{width:110px}.fx{font-size:.86rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>蛇之巫女 卡牌图鉴</h1><p class="lead">Slay the Spire 2 MOD v1.0.1・共89张・2026-12-08 更新・<span class="up">（绿色）</span>为升级后</p></div>
+  <div class="navs">
+  <nav class="langs" aria-label="语言"><a href="../list.html" hreflang="ja" lang="ja">日本語</a><a href="../en/list.html" hreflang="en" lang="en">English</a><a href="../zh/list.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></nav>
+  <nav class="pages" aria-label="页面"><a href="./">图鉴</a><a href="list.html" aria-current="page">详细</a></nav>
+  </div>
+</div>
+<nav class="bar" aria-label="筛选">
+  <div class="tabs" id="fr"><button type="button" data-v="all" aria-pressed="true">全部</button><button type="button" data-v="basic" aria-pressed="false">基础</button><button type="button" data-v="common" aria-pressed="false">普通</button><button type="button" data-v="uncommon" aria-pressed="false">罕见</button><button type="button" data-v="rare" aria-pressed="false">稀有</button><button type="button" data-v="ancient" aria-pressed="false">先古</button><button type="button" data-v="status" aria-pressed="false">状态</button></div>
+  <div class="tabs" id="ft"><button type="button" data-v="all" aria-pressed="true">全部类型</button><button type="button" data-v="attack" aria-pressed="false">攻击</button><button type="button" data-v="skill" aria-pressed="false">技能</button><button type="button" data-v="power" aria-pressed="false">能力</button></div>
+  <input id="q" type="search" placeholder="搜索名称或效果（例：灾厄）" aria-label="搜索名称或效果">
+  <span class="shown" id="shown"></span>
+</nav>
+<section class="sec" data-sec="basic"><h2>基础（4张）</h2><div class="list">
+<article class="card" data-rarity="basic" data-type="attack" data-name="打击 ストライク" data-text="造成69点伤害。">
+  <img src="../img/strike_snake_miko.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>打击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span><span class="note">初始牌组3张</span></p>
+    <p class="fx">造成6<span class="up">（9）</span>点伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="防御 防御" data-text="获得58点格挡。">
+  <img src="../img/defend_snake_miko.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>防御</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span><span class="note">初始牌组5张</span></p>
+    <p class="fx">获得5<span class="up">（8）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="attack" data-name="毒蛇 毒蛇" data-text="造成35点伤害。 给予45层中毒。">
+  <img src="../img/venom_fang.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒蛇</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成3<span class="up">（5）</span>点伤害。<br>给予4<span class="up">（5）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="作祟 祟り" data-text="给予68层灾厄2次。">
+  <img src="../img/tatari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>作祟</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予6<span class="up">（8）</span>层灾厄2次。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="common"><h2>普通（20张）</h2><div class="list">
+<article class="card" data-rarity="common" data-type="skill" data-name="毒雾 毒霧" data-text="给予所有敌人34层中毒。">
+  <img src="../img/poison_mist.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒雾</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予所有敌人3<span class="up">（4）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="滴落毒液 滴る毒液" data-text="给予57层中毒。">
+  <img src="../img/dripping_venom.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>滴落毒液</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予5<span class="up">（7）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="咒诅 呪詛" data-text="给予1418层灾厄。">
+  <img src="../img/juso.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒诅</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予14<span class="up">（18）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="怨嗟之牙 怨嗟の牙" data-text="造成57点伤害。 给予810层灾厄。">
+  <img src="../img/grudge_fang.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>怨嗟之牙</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成5<span class="up">（7）</span>点伤害。<br>给予8<span class="up">（10）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="噬咬 噛みつき" data-text="造成23点伤害。 给予12层中毒。">
+  <img src="../img/nibble.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>噬咬</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成2<span class="up">（3）</span>点伤害。<br>给予1<span class="up">（2）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="小小诅咒 小さな呪い" data-text="给予79层灾厄。">
+  <img src="../img/petty_curse.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>小小诅咒</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">给予7<span class="up">（9）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="盘绕 とぐろを巻く" data-text="获得911点格挡。">
+  <img src="../img/coil.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>盘绕</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得9<span class="up">（11）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="毒针 毒針" data-text="造成68点伤害。 如果这个敌人拥有中毒，给予45层中毒。">
+  <img src="../img/poison_needle.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒针</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成6<span class="up">（8）</span>点伤害。<br>如果这个敌人拥有中毒，给予4<span class="up">（5）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="分叉舌 二股の舌" data-text="造成1点伤害并给予23层中毒，重复2次。">
+  <img src="../img/forked_tongue.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>分叉舌</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成1点伤害并给予2<span class="up">（3）</span>层中毒，重复2次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="诅咒低语 呪いの囁き" data-text="给予所有敌人911层灾厄。">
+  <img src="../img/cursed_whisper.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>诅咒低语</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予所有敌人9<span class="up">（11）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="绞紧 締め上げ" data-text="造成79点伤害。 如果这个敌人的灾厄大于等于其当前生命值的一半，再造成79点伤害。">
+  <img src="../img/constrict.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>绞紧</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成7<span class="up">（9）</span>点伤害。<br>如果这个敌人的灾厄大于等于其当前生命值的一半，再造成7<span class="up">（9）</span>点伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="三重打击 トリプルストライク" data-text="造成34点伤害3次。 （打击）">
+  <img src="../img/triple_strike.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>三重打击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成3<span class="up">（4）</span>点伤害3次。<br>（打击）</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="竖鳞 鱗を立てる" data-text="在这个回合，获得2点敏捷。 获得69点格挡。">
+  <img src="../img/raise_scales.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>竖鳞</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">在这个回合，获得2点敏捷。<br>获得6<span class="up">（9）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="毒之帷幕 毒の帳" data-text="获得57点格挡。 随机给予敌人23层中毒。">
+  <img src="../img/venom_veil.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒之帷幕</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得5<span class="up">（7）</span>点格挡。<br>随机给予敌人2<span class="up">（3）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="咒缚之壁 呪縛の壁" data-text="获得67点格挡。 给予68层灾厄。">
+  <img src="../img/binding_wall.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒缚之壁</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得6<span class="up">（7）</span>点格挡。<br>给予6<span class="up">（8）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="尾击 尾撃" data-text="造成23点伤害。 获得45点活力。">
+  <img src="../img/tail_strike.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>尾击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成2<span class="up">（3）</span>点伤害。<br>获得4<span class="up">（5）</span>点活力。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="白衣加护 白衣の加護" data-text="获得24点格挡。 如果有敌人拥有灾厄，再获得3点格挡。">
+  <img src="../img/shrine_garb.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>白衣加护</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">获得2<span class="up">（4）</span>点格挡。<br>如果有敌人拥有灾厄，再获得3点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="舌尖 舌先" data-text="抽1张牌。 随机给予敌人12层中毒。">
+  <img src="../img/tongue_tip.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>舌尖</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">抽1张牌。<br>随机给予敌人1<span class="up">（2）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="蛇目 蛇の目" data-text="抽23张牌。 升级你手牌中的1张给予中毒或灾厄的牌。">
+  <img src="../img/serpent_eye.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇目</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">抽2<span class="up">（3）</span>张牌。<br>升级你手牌中的1张给予中毒或灾厄的牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="毒噬 毒噛み" data-text="造成等同于这个敌人中毒层数的伤害（中毒不会减少）。 战斗中会显示实际伤害。">
+  <img src="../img/venom_bite.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒噬</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2<span class="up">（1）</span></span></p>
+    <p class="fx">造成等同于这个敌人中毒层数的伤害（中毒不会减少）。<br>战斗中会显示实际伤害。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="uncommon"><h2>罕见（38张）</h2><div class="list">
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="蜕皮 脱皮" data-text="回复35点生命。 最大生命值提升1点。 将1张蛇蜕洗入你的抽牌堆。 消耗。">
+  <img src="../img/molt.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蜕皮</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">回复3<span class="up">（5）</span>点生命。<br>最大生命值提升1点。<br>将1张蛇蜕洗入你的抽牌堆。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="蛇毒循环 蛇毒の巡り" data-text="在你的回合开始时，随机给予敌人1层中毒45次。">
+  <img src="../img/venom_circulation.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇毒循环</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">在你的回合开始时，随机给予敌人1层中毒4<span class="up">（5）</span>次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="鳞之守护 鱗の守り" data-text="每当你打出一张给予中毒或灾厄的牌，获得23点格挡。">
+  <img src="../img/scale_guard.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>鳞之守护</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当你打出一张给予中毒或灾厄的牌，获得2<span class="up">（3）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="吞噬 呑み込む" data-text="造成912点伤害，并额外造成相当于敌人灾厄一半（向下取整）的伤害。 战斗中会显示实际伤害。">
+  <img src="../img/swallow.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>吞噬</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成9<span class="up">（12）</span>点伤害，并额外造成相当于敌人灾厄一半（向下取整）的伤害。<br>战斗中会显示实际伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="吐信 舌を這わす" data-text="抽23张牌。 在这个回合，你打出的下一张给予中毒或灾厄的牌耗能变为0。">
+  <img src="../img/tongue_flick.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>吐信</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">抽2<span class="up">（3）</span>张牌。<br>在这个回合，你打出的下一张给予中毒或灾厄的牌耗能变为0。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="毒之传播 毒の伝播" data-text="给予24层中毒。 给予其他所有敌人与这个敌人等量的中毒。">
+  <img src="../img/venom_spread.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒之传播</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">给予2<span class="up">（4）</span>层中毒。<br>给予其他所有敌人与这个敌人等量的中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="神经毒 神経毒" data-text="给予1215层中毒。">
+  <img src="../img/neurotoxin.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>神经毒</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">给予12<span class="up">（15）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="祟上加祟 祟り重ね" data-text="使这个敌人的灾厄翻倍。 消耗。">
+  <img src="../img/doom_stack.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>祟上加祟</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2<span class="up">（1）</span></span></p>
+    <p class="fx">使这个敌人的灾厄翻倍。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="白蛇之舞 白蛇の舞" data-text="升级后获得固有 给予中毒的牌额外给予1层中毒。">
+  <img src="../img/white_snake_dance.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>白蛇之舞</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx"><span class="up">（升级后获得固有）</span><br>给予中毒的牌额外给予1层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="祟言 祟り詞" data-text="给予灾厄的牌额外给予34层灾厄。">
+  <img src="../img/tatari_kotoba.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>祟言</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予灾厄的牌额外给予3<span class="up">（4）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="言灵 言霊" data-text="给予12层灾厄。 抽1张牌，回复1点生命（回复每回合最多1次）。 这张牌的耗能减少1（本场战斗）。">
+  <img src="../img/kotodama.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>言灵</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予1<span class="up">（2）</span>层灾厄。<br>抽1张牌，回复1点生命（回复每回合最多1次）。<br>这张牌的耗能减少1（本场战斗）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="分命 命分け" data-text="失去10点生命。 使另一名玩家回复1518点生命。">
+  <img src="../img/inochiwake.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>分命</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span><span class="note">仅限多人</span></p>
+    <p class="fx">失去10点生命。<br>使另一名玩家回复15<span class="up">（18）</span>点生命。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="死亡宣告 死の宣告" data-text="下回合，给予4249层灾厄。">
+  <img src="../img/death_sentence.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>死亡宣告</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">下回合，给予42<span class="up">（49）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="叠鳞 鱗の重ね" data-text="在你的回合结束时，获得34点格挡。">
+  <img src="../img/layered_scales.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>叠鳞</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">在你的回合结束时，获得3<span class="up">（4）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="盘蛇之势 とぐろの構え" data-text="获得912点格挡，这个回合每打出过1张牌，减少3点（9→6→3→0）。 在这个回合，失去4点力量。 保留。">
+  <img src="../img/coiled_stance.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>盘蛇之势</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得9<span class="up">（12）</span>点格挡，这个回合每打出过1张牌，减少3点（9→6→3→0）。<br>在这个回合，失去4点力量。<br>保留。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="白蛇加护 白蛇の加護" data-text="获得57层覆甲。 回复2点生命。 消耗。">
+  <img src="../img/white_snake_blessing.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>白蛇加护</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得5<span class="up">（7）</span>层覆甲。<br>回复2点生命。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="咒噬 呪噛" data-text="造成6点伤害，这个回合每打出过1张给予中毒或灾厄的牌，额外造成56点伤害（不计这张牌本身）。">
+  <img src="../img/curse_bite.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒噬</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成6点伤害，这个回合每打出过1张给予中毒或灾厄的牌，额外造成5<span class="up">（6）</span>点伤害（不计这张牌本身）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="蛇行 蛇行" data-text="抽23张牌。 丢弃1张牌。 第2次打出时消耗（本场战斗。打出1次后会显示“下次打出时消耗”）。">
+  <img src="../img/meander.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇行</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">抽2<span class="up">（3）</span>张牌。<br>丢弃1张牌。<br>第2次打出时消耗（本场战斗。打出1次后会显示“下次打出时消耗”）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="脱身 脱け出る" data-text="获得1点能量。升级后：再抽1张牌。 消耗。">
+  <img src="../img/slip_out.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>脱身</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">获得1点能量。<span class="up">（升级后：再抽1张牌。）</span><br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="乱咬 乱れ噛み" data-text="随机对敌人造成3点伤害并给予1层中毒，重复34次。">
+  <img src="../img/rapid_bites.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>乱咬</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">随机对敌人造成3点伤害并给予1层中毒，重复3<span class="up">（4）</span>次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="横扫之尾 薙ぎ払う尾" data-text="对所有敌人造成68点伤害。 给予所有敌人23层中毒。">
+  <img src="../img/tail_sweep.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>横扫之尾</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">对所有敌人造成6<span class="up">（8）</span>点伤害。<br>给予所有敌人2<span class="up">（3）</span>层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="瞄准要害 急所狙い" data-text="造成1519点伤害。 如果这个敌人拥有中毒，获得1点能量。">
+  <img src="../img/vital_strike.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>瞄准要害</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成15<span class="up">（19）</span>点伤害。<br>如果这个敌人拥有中毒，获得1点能量。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="大币横扫 大幣払い" data-text="获得2点格挡。 造成35点伤害并抽1张牌，重复2次。 （是1次攻击的2段伤害，所以活力对两段都生效）">
+  <img src="../img/gohei_sweep.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>大币横扫</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得2点格挡。<br>造成3<span class="up">（5）</span>点伤害并抽1张牌，重复2次。<br>（是1次攻击的2段伤害，所以活力对两段都生效）</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="秽气蔓延 蔓延る穢れ" data-text="给予所有敌人与其各自中毒等量的灾厄（中毒不会减少）。 消耗。升级后：不消耗。">
+  <img src="../img/curse_contagion.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>秽气蔓延</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">给予所有敌人与其各自中毒等量的灾厄（中毒不会减少）。<br>消耗。<span class="up">（升级后：不消耗。）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="祈祷 祈祷" data-text="获得811点格挡。 抽1张牌。 使你手牌中的1张牌获得虚无。">
+  <img src="../img/prayer.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>祈祷</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得8<span class="up">（11）</span>点格挡。<br>抽1张牌。<br>使你手牌中的1张牌获得虚无。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="半眼 半眼" data-text="在这个回合，给予中毒的牌额外给予1层中毒，给予灾厄的牌额外给予3层灾厄。 升级后获得保留">
+  <img src="../img/half_open_eyes.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>半眼</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">在这个回合，给予中毒的牌额外给予1层中毒，给予灾厄的牌额外给予3层灾厄。<br><span class="up">（升级后获得保留）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="伏击 待ち伏せ" data-text="获得79点格挡。 下回合抽2张牌，并获得2点活力。">
+  <img src="../img/ambush.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>伏击</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得7<span class="up">（9）</span>点格挡。<br>下回合抽2张牌，并获得2点活力。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="禊 禊" data-text="消耗手牌中至多23张状态牌或诅咒牌。 每消耗1张，回复2点生命。 保留。">
+  <img src="../img/misogi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>禊</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">消耗手牌中至多2<span class="up">（3）</span>张状态牌或诅咒牌。<br>每消耗1张，回复2点生命。<br>保留。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="刻咒印 呪印刻み" data-text="选择手牌中的1张牌，使其获得咒印（每次打出时，给予随机敌人1层灾厄）。升级后：改为毒咒印（1层灾厄和1层中毒）。 咒印仅在本场战斗中有效。重复获得时数值会增加。不能给予能力牌。 消耗。">
+  <img src="../img/seal_carving.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>刻咒印</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">选择手牌中的1张牌，使其获得咒印（每次打出时，给予随机敌人1层灾厄）。<span class="up">（升级后：改为毒咒印（1层灾厄和1层中毒）。）</span><br>咒印仅在本场战斗中有效。重复获得时数值会增加。不能给予能力牌。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="毒腺 毒腺" data-text="每当你打出一张给予中毒或灾厄的牌，随机给予敌人1层中毒。">
+  <img src="../img/venom_gland.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒腺</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">每当你打出一张给予中毒或灾厄的牌，随机给予敌人1层中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="神乐 神楽" data-text="每当你打出3张给予中毒或灾厄的牌，抽1张牌。">
+  <img src="../img/kagura.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>神乐</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">每当你打出3张给予中毒或灾厄的牌，抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="咒返 呪い返し" data-text="每当你受到攻击，给予攻击者34层灾厄。">
+  <img src="../img/curse_return.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒返</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当你受到攻击，给予攻击者3<span class="up">（4）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="诅咒连锁 呪いの連鎖" data-text="每当有敌人因灾厄而死亡，给予其他所有敌人1619层灾厄。">
+  <img src="../img/curse_chain.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>诅咒连锁</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当有敌人因灾厄而死亡，给予其他所有敌人16<span class="up">（19）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="侵蚀 浸蝕" data-text="给予35层中毒。 抽1张牌。">
+  <img src="../img/corrode.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>侵蚀</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予3<span class="up">（5）</span>层中毒。<br>抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="怨念 怨念" data-text="给予911层灾厄3次。">
+  <img src="../img/grudge.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>怨念</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">给予9<span class="up">（11）</span>层灾厄3次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="咒毒之牙 呪毒の牙" data-text="造成46点伤害。 给予34层中毒和79层灾厄。">
+  <img src="../img/cursed_venom_fang.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒毒之牙</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成4<span class="up">（6）</span>点伤害。<br>给予3<span class="up">（4）</span>层中毒和7<span class="up">（9）</span>层灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="荒魂 荒魂" data-text="每当你回复生命，在这个回合获得12点力量。">
+  <img src="../img/aramitama.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>荒魂</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当你回复生命，在这个回合获得1<span class="up">（2）</span>点力量。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="怨灵之爪 怨霊の爪" data-text="造成46点伤害。 如果这个敌人拥有灾厄，给予1215层灾厄。">
+  <img src="../img/wraith_claw.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>怨灵之爪</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成4<span class="up">（6）</span>点伤害。<br>如果这个敌人拥有灾厄，给予12<span class="up">（15）</span>层灾厄。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="rare"><h2>稀有（24张）</h2><div class="list">
+<article class="card" data-rarity="rare" data-type="skill" data-name="百年之祟 百年の祟り" data-text="给予4055层灾厄。 消耗。">
+  <img src="../img/century_curse.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>百年之祟</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 3</span></p>
+    <p class="fx">给予40<span class="up">（55）</span>层灾厄。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="毒之祟 毒の祟り" data-text="移除敌人的所有中毒，并给予其3倍于该数值的灾厄。 升级后获得保留">
+  <img src="../img/poison_curse.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒之祟</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">移除敌人的所有中毒，并给予其3倍于该数值的灾厄。<br><span class="up">（升级后获得保留）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="蛇睨 蛇睨み" data-text="击晕这个敌人。 消耗。">
+  <img src="../img/serpent_glare.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇睨</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 4<span class="up">（3）</span></span></p>
+    <p class="fx">击晕这个敌人。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="蛇毒化身 蛇毒の化身" data-text="给予中毒的牌给予的中毒变为1.5倍升级后：2倍（向下取整）。">
+  <img src="../img/venom_avatar.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇毒化身</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">给予中毒的牌给予的中毒变为1.5倍<span class="up">（升级后：2倍）</span>（向下取整）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="咒杀 呪殺" data-text="给予1619层灾厄。 如果这个敌人的灾厄大于等于其当前生命值，立即杀死它。">
+  <img src="../img/jusatsu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒杀</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">给予16<span class="up">（19）</span>层灾厄。<br>如果这个敌人的灾厄大于等于其当前生命值，立即杀死它。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="蛇神之颚 蛇神の顎" data-text="造成813点伤害。 使这个敌人的中毒变为1.5倍（向下取整）。 然后移除这个敌人的所有灾厄，并给予其1/3（向下取整）数值的中毒。消耗。">
+  <img src="../img/serpent_god_jaw.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇神之颚</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成8<span class="up">（13）</span>点伤害。<br>使这个敌人的中毒变为1.5倍（向下取整）。<br>然后移除这个敌人的所有灾厄，并给予其1/3（向下取整）数值的中毒。消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="白蛇一闪 白蛇の一閃" data-text="造成68点伤害。 如果这个敌人同时拥有中毒和灾厄，伤害变为3倍（在计算力量等加成之后再乘3）。">
+  <img src="../img/white_snake_flash.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>白蛇一闪</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成6<span class="up">（8）</span>点伤害。<br>如果这个敌人同时拥有中毒和灾厄，伤害变为3倍（在计算力量等加成之后再乘3）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="大祓 大祓" data-text="对所有敌人造成1418点伤害。 移除你的虚弱、易伤和脆弱。">
+  <img src="../img/oharae.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>大祓</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">对所有敌人造成14<span class="up">（18）</span>点伤害。<br>移除你的虚弱、易伤和脆弱。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="蛇之拥抱 蛇の抱擁" data-text="获得36点格挡，再额外获得相当于所有敌人灾厄总和三分之一（向下取整）的格挡。 多人模式中，仅灾厄部分会再除以使用灾厄的玩家人数。">
+  <img src="../img/serpent_embrace.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇之拥抱</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得3<span class="up">（6）</span>点格挡，再额外获得相当于所有敌人灾厄总和三分之一（向下取整）的格挡。<br>多人模式中，仅灾厄部分会再除以使用灾厄的玩家人数。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="鳞甲 鱗の鎧" data-text="在你的回合开始时，格挡不会全部消失，会保留三分之一升级后：一半（向下取整）。">
+  <img src="../img/scale_armor.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>鳞甲</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">在你的回合开始时，格挡不会全部消失，会保留三分之一<span class="up">（升级后：一半）</span>（向下取整）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="阿斯克勒庇俄斯之杖 アスクレピオスの杖" data-text="回复相当于所有敌人中毒总和1/2（向下取整）的生命。多人模式中，再除以使用中毒的玩家人数。 消耗。">
+  <img src="../img/asclepius_staff.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>阿斯克勒庇俄斯之杖</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 3<span class="up">（2）</span></span></p>
+    <p class="fx">回复相当于所有敌人中毒总和1/2（向下取整）的生命。多人模式中，再除以使用中毒的玩家人数。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="毒走 毒走り" data-text="立即触发所有敌人的中毒12次（中毒不会减少）。">
+  <img src="../img/venom_rush.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒走</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">立即触发所有敌人的中毒1<span class="up">（2）</span>次（中毒不会减少）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="形代 形代" data-text="移除这个敌人1/4（向下取整）的灾厄，并回复其一半升级后：等量的生命。 消耗。">
+  <img src="../img/katashiro.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>形代</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">移除这个敌人1/4（向下取整）的灾厄，并回复其一半<span class="up">（升级后：等量）</span>的生命。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="祟附 祟り憑き" data-text="对拥有灾厄的敌人进行攻击时，每次攻击的伤害增加该敌人灾厄的1/161/12（向下取整）。">
+  <img src="../img/tatari_tsuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>祟附</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">对拥有灾厄的敌人进行攻击时，每次攻击的伤害增加该敌人灾厄的1/16<span class="up">（1/12）</span>（向下取整）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="丑时参拜 丑の刻参り" data-text="造成2点伤害并给予3层灾厄，重复57次。">
+  <img src="../img/ushi_no_koku_mairi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>丑时参拜</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成2点伤害并给予3层灾厄，重复5<span class="up">（7）</span>次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="阴阳 陰陽" data-text="每当拥有灾厄的敌人因中毒失去生命，该敌人获得所失去生命一半（向下取整）的灾厄。">
+  <img src="../img/inyou.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>阴阳</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">每当拥有灾厄的敌人因中毒失去生命，该敌人获得所失去生命一半（向下取整）的灾厄。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="咒毒一体 呪毒一体" data-text="同时拥有中毒和灾厄的敌人，一旦中毒与灾厄之和大于等于其当前生命值，立即因灾厄而死亡。">
+  <img src="../img/judoku_ittai.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>咒毒一体</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 3<span class="up">（2）</span></span><span class="note">仅限单人</span></p>
+    <p class="fx">同时拥有中毒和灾厄的敌人，一旦中毒与灾厄之和大于等于其当前生命值，立即因灾厄而死亡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="毒杯之仪 毒杯の儀" data-text="失去63点生命。 在你的回合开始时，获得1点能量，多抽1张牌，并给予自己3层中毒。 你因中毒失去的生命减半。 每当你身上的中毒触发，给予所有敌人与你身上中毒等量的中毒。">
+  <img src="../img/dokuhai_no_gi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>毒杯之仪</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">失去6<span class="up">（3）</span>点生命。<br>在你的回合开始时，获得1点能量，多抽1张牌，并给予自己3层中毒。<br>你因中毒失去的生命减半。<br>每当你身上的中毒触发，给予所有敌人与你身上中毒等量的中毒。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="群蛇乱牙 群蛇乱牙" data-text="造成7点伤害，获得4点格挡。 将噬咬和舌尖各1张加入你的手牌升级后：加入已升级的。 虚无。">
+  <img src="../img/gunjaranga.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>群蛇乱牙</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成7点伤害，获得4点格挡。<br>将噬咬和舌尖各1张加入你的手牌<span class="up">（升级后：加入已升级的）</span>。<br>虚无。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="双头 双頭" data-text="失去当前生命值的三分之一升级后：四分之一（向下取整）。 每回合，你打出的第一张给予中毒的牌和第一张给予灾厄的牌，各会被额外打出一次。">
+  <img src="../img/twin_head.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>双头</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">失去当前生命值的三分之一<span class="up">（升级后：四分之一）</span>（向下取整）。<br>每回合，你打出的第一张给予中毒的牌和第一张给予灾厄的牌，各会被额外打出一次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="神降 神降ろし" data-text="在这个回合，所有给予中毒或灾厄的牌耗能变为0。 抽23张牌。消耗。">
+  <img src="../img/kamioroshi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>神降</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">在这个回合，所有给予中毒或灾厄的牌耗能变为0。<br>抽2<span class="up">（3）</span>张牌。消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="千手之舞 千手の舞" data-text="每当你打出一张耗能为0的牌，抽1张牌（每回合最多3次）。">
+  <img src="../img/thousand_hands.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千手之舞</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">每当你打出一张耗能为0的牌，抽1张牌（每回合最多3次）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="祟神 祟り神" data-text="在你的回合开始时，给予所有敌人811层灾厄。 获得1层缓冲。">
+  <img src="../img/tatari_god.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>祟神</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 3</span></p>
+    <p class="fx">在你的回合开始时，给予所有敌人8<span class="up">（11）</span>层灾厄。<br>获得1层缓冲。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="大祈祷 大祈祷" data-text="获得79点格挡。 从你的抽牌堆中选择2张牌消耗。">
+  <img src="../img/great_prayer.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>大祈祷</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">获得7<span class="up">（9）</span>点格挡。<br>从你的抽牌堆中选择2张牌消耗。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="ancient"><h2>先古（2张）</h2><div class="list">
+<article class="card" data-rarity="ancient" data-type="skill" data-name="大作祟 大祟り" data-text="给予79层灾厄3次。 固有。">
+  <img src="../img/great_tatari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>大作祟</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予7<span class="up">（9）</span>层灾厄3次。<br>固有。</p>
+  </div>
+</article>
+<article class="card" data-rarity="ancient" data-type="attack" data-name="八岐大蛇 八岐大蛇" data-text="对1名敌人造成23点伤害并给予1层中毒，重复8次。 （毒蛇经先古遗物变化而成的牌）">
+  <img src="../img/yamata.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>八岐大蛇</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">对1名敌人造成2<span class="up">（3）</span>点伤害并给予1层中毒，重复8次。<br>（毒蛇经先古遗物变化而成的牌）</p>
+  </div>
+</article></div></section><section class="sec" data-sec="status"><h2>状态（1张）</h2><div class="list">
+<article class="card" data-rarity="status" data-type="other" data-name="蛇蜕 蛇の抜け殻" data-text="无法打出。">
+  <img src="../img/shed_skin.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蛇蜕</h3>
+    <p class="meta"><span class="tag t-other">状态</span></p>
+    <p class="fx">无法打出。</p>
+  </div>
+</article></div></section>
+<p class="foot"></p>
+</div>
+<script>
+(function(){
+  var st={r:"all",t:"all",q:""};
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  var secs=[].slice.call(document.querySelectorAll(".sec"));
+  function apply(){
+    var n=0,q=st.q.trim().toLowerCase();
+    cards.forEach(function(c){
+      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.toLowerCase().indexOf(q)>=0||c.dataset.text.toLowerCase().indexOf(q)>=0);
+      c.hidden=!ok; if(ok)n++;
+    });
+    secs.forEach(function(s){s.hidden=!s.querySelector(".card:not([hidden])");});
+    document.getElementById("shown").textContent=n+"张";
+  }
+  function bind(id,key){
+    var g=document.getElementById(id);
+    g.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      st[key]=b.dataset.v;
+      [].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      apply();
+    });
+  }
+  bind("fr","r"); bind("ft","t");
+  document.getElementById("q").addEventListener("input",function(e){st.q=e.target.value;apply();});
+  apply();
+})();
+</script>
+</body>
+</html>

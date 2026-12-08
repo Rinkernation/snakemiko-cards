@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Serpent Miko Card List</title>
+<meta name="description" content="Art and effects of every card in The Serpent Miko, a Slay the Spire 2 mod.">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/">
+<style>
+/* 飾らないカード一覧。端末の標準フォント、黒地固定（白はユーザーが見づらいと判断）、絵と文字だけ */
+:root{
+  --bg:#161616; --text:#e6e6e6; --sub:#9a9a9a; --line:#2e2e2e; --chip:#232323; --up:#8cc49a; --attack:#d99289; --skill:#93afd4; --power:#b8a0d4;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+html{font-size:125%}
+@media (max-width:480px){html{font-size:106.25%}}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+html:lang(zh-Hans) body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+h1{margin:0;font-size:1.5rem}
+.lead{margin:4px 0 0;font-size:.85rem;color:var(--sub)}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pages{display:flex;gap:4px;font-size:.85rem}
+.pages a{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:4px}
+.pages a[aria-current="page"]{color:var(--bg);background:var(--text);border-color:var(--text)}
+.langs{display:flex;gap:10px;font-size:.8rem}
+.langs a{color:var(--sub)}
+.langs a[aria-current="true"]{color:var(--text);text-decoration:none;font-weight:600}
+.up{color:var(--up)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:16px;padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#q{font:inherit;font-size:.85rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 8px;min-width:0;flex:1 1 160px;max-width:240px}
+.shown{font-size:.8rem;color:var(--sub);margin-left:auto}
+.sec{margin-top:28px}
+.sec h2{margin:0 0 4px;font-size:1.1rem}
+.noart{display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:.75rem;aspect-ratio:250/190}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{font-size:.8rem;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;background:var(--chip);border:1px solid var(--line);color:var(--text)}
+.tag.t-attack{color:var(--attack);border-color:currentColor}.tag.t-skill{color:var(--skill);border-color:currentColor}.tag.t-power{color:var(--power);border-color:currentColor}
+.note{font-size:.78rem;color:var(--sub)}
+.foot{margin-top:40px;font-size:.75rem;color:var(--sub)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px 12px;margin-top:10px}
+.tile{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile img,.tile .noart{width:100%;height:auto;aspect-ratio:250/190;object-fit:cover;object-position:50% 30%;border-radius:3px;display:block;transition:transform .12s}
+.tile:hover img{transform:scale(1.03)}
+.tname{font-weight:700;font-size:.9rem;line-height:1.35}
+.tile .tag{font-size:.7rem;padding:0 6px}
+@media (max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px 8px}}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}}
+dialog{border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+.big{display:flex;flex-direction:column}
+.big img,.big .noart{width:100%;height:auto;aspect-ratio:250/190;display:block}
+.big img.tall{aspect-ratio:606/852;max-height:70vh;width:auto;margin:0 auto}
+.bigbody{padding:14px 18px 18px}
+.big h3{margin:0;font-size:1.3rem}
+.big .meta{margin:6px 0 4px}
+.big .fx{margin:8px 0 0;font-size:1rem}
+.nav{display:flex;gap:6px;justify-content:space-between;padding:0 18px 16px}
+.nav button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>The Serpent Miko Card List</h1><p class="lead">Slay the Spire 2 mod v1.0.1 · 89 cards · updated 2026-12-08 · <span class="up">(green)</span> = upgraded</p></div>
+  <div class="navs">
+  <nav class="langs" aria-label="Language"><a href="../" hreflang="ja" lang="ja">日本語</a><a href="../en/" hreflang="en" lang="en" aria-current="true">English</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
+  <nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Gallery</a><a href="list.html">Details</a></nav>
+  </div>
+</div>
+<nav class="bar" aria-label="Filter">
+  <div class="tabs" id="fr"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="basic" aria-pressed="false">Basic</button><button type="button" data-v="common" aria-pressed="false">Common</button><button type="button" data-v="uncommon" aria-pressed="false">Uncommon</button><button type="button" data-v="rare" aria-pressed="false">Rare</button><button type="button" data-v="ancient" aria-pressed="false">Ancient</button><button type="button" data-v="status" aria-pressed="false">Status</button></div>
+  <div class="tabs" id="ft"><button type="button" data-v="all" aria-pressed="true">All types</button><button type="button" data-v="attack" aria-pressed="false">Attack</button><button type="button" data-v="skill" aria-pressed="false">Skill</button><button type="button" data-v="power" aria-pressed="false">Power</button></div>
+  <input id="q" type="search" placeholder="Search name or effect (e.g. Doom)" aria-label="Search name or effect">
+  <span class="shown" id="shown"></span>
+</nav>
+<section class="sec" data-sec="basic"><h2>Basic (4)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="basic" data-type="attack" data-name="Strike ストライク" data-text="Deal 6 9 damage." data-i="0">
+  <img src="../img/strike_snake_miko.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Strike</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="basic" data-type="skill" data-name="Defend 防御" data-text="Gain 5 8 Block." data-i="1">
+  <img src="../img/defend_snake_miko.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Defend</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="basic" data-type="attack" data-name="Venomous Snake 毒蛇" data-text="Deal 3 5 damage. Apply 4 5 Poison." data-i="2">
+  <img src="../img/venom_fang.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venomous Snake</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="basic" data-type="skill" data-name="Tatari 祟り" data-text="Apply 6 8 Doom twice." data-i="3">
+  <img src="../img/tatari.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tatari</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button></div></section><section class="sec" data-sec="common"><h2>Common (20)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Poison Mist 毒霧" data-text="Apply 3 4 Poison to ALL enemies." data-i="4">
+  <img src="../img/poison_mist.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Poison Mist</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Dripping Venom 滴る毒液" data-text="Apply 5 7 Poison." data-i="5">
+  <img src="../img/dripping_venom.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Dripping Venom</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Juso 呪詛" data-text="Apply 14 18 Doom." data-i="6">
+  <img src="../img/juso.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Juso</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Grudge Fang 怨嗟の牙" data-text="Deal 5 7 damage. Apply 8 10 Doom." data-i="7">
+  <img src="../img/grudge_fang.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Grudge Fang</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Nibble 噛みつき" data-text="Deal 2 3 damage. Apply 1 2 Poison." data-i="8">
+  <img src="../img/nibble.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Nibble</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Petty Curse 小さな呪い" data-text="Apply 7 9 Doom." data-i="9">
+  <img src="../img/petty_curse.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Petty Curse</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Coil とぐろを巻く" data-text="Gain 9 11 Block." data-i="10">
+  <img src="../img/coil.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Coil</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Poison Needle 毒針" data-text="Deal 6 8 damage. If the enemy has Poison, apply 4 5 Poison." data-i="11">
+  <img src="../img/poison_needle.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Poison Needle</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Forked Tongue 二股の舌" data-text="Deal 1 damage and apply 2 3 Poison twice." data-i="12">
+  <img src="../img/forked_tongue.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Forked Tongue</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Cursed Whisper 呪いの囁き" data-text="Apply 9 11 Doom to ALL enemies." data-i="13">
+  <img src="../img/cursed_whisper.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Cursed Whisper</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Constrict 締め上げ" data-text="Deal 7 9 damage. If the enemy's Doom is at least half its HP, deal 7 9 damage again." data-i="14">
+  <img src="../img/constrict.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Constrict</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Triple Strike トリプルストライク" data-text="Deal 3 4 damage 3 times. (Strike)" data-i="15">
+  <img src="../img/triple_strike.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Triple Strike</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Raise Scales 鱗を立てる" data-text="Gain 2 Dexterity this turn. Gain 6 9 Block." data-i="16">
+  <img src="../img/raise_scales.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Raise Scales</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Venom Veil 毒の帳" data-text="Gain 5 7 Block. Apply 2 3 Poison to a random enemy." data-i="17">
+  <img src="../img/venom_veil.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Veil</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Binding Wall 呪縛の壁" data-text="Gain 6 7 Block. Apply 6 8 Doom." data-i="18">
+  <img src="../img/binding_wall.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Binding Wall</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Tail Strike 尾撃" data-text="Deal 2 3 damage. Gain 4 5 Vigor." data-i="19">
+  <img src="../img/tail_strike.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tail Strike</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Shrine Garb 白衣の加護" data-text="Gain 2 4 Block. If any enemy has Doom, gain 3 more Block." data-i="20">
+  <img src="../img/shrine_garb.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Shrine Garb</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Tongue Tip 舌先" data-text="Draw 1 card. Apply 1 2 Poison to a random enemy." data-i="21">
+  <img src="../img/tongue_tip.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tongue Tip</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="skill" data-name="Serpent Eye 蛇の目" data-text="Draw 2 3 cards. Upgrade a card in your hand that applies Poison or Doom." data-i="22">
+  <img src="../img/serpent_eye.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Serpent Eye</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="common" data-type="attack" data-name="Venom Bite 毒噛み" data-text="Deal damage equal to the enemy's Poison (Poison does not decrease). Shows the actual damage in combat." data-i="23">
+  <img src="../img/venom_bite.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Bite</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button></div></section><section class="sec" data-sec="uncommon"><h2>Uncommon (38)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Molt 脱皮" data-text="Heal 3 5 HP. Raise your Max HP by 1. Shuffle a Shed Skin into your draw pile. Exhaust." data-i="24">
+  <img src="../img/molt.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Molt</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Venom Circulation 蛇毒の巡り" data-text="At the start of your turn, apply 1 Poison to a random enemy 4 5 times." data-i="25">
+  <img src="../img/venom_circulation.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Circulation</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Scale Guard 鱗の守り" data-text="Whenever you play a card that applies Poison or Doom, gain 2 3 Block." data-i="26">
+  <img src="../img/scale_guard.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Scale Guard</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Swallow 呑み込む" data-text="Deal 9 12 damage plus half of the enemy's Doom (rounded down). Shows the actual damage in combat." data-i="27">
+  <img src="../img/swallow.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Swallow</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Tongue Flick 舌を這わす" data-text="Draw 2 3 cards. The next card you play this turn that applies Poison or Doom costs 0." data-i="28">
+  <img src="../img/tongue_flick.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tongue Flick</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Venom Spread 毒の伝播" data-text="Apply 2 4 Poison. Apply Poison equal to this enemy's Poison to ALL other enemies." data-i="29">
+  <img src="../img/venom_spread.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Spread</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Neurotoxin 神経毒" data-text="Apply 12 15 Poison." data-i="30">
+  <img src="../img/neurotoxin.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Neurotoxin</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Compounded Curse 祟り重ね" data-text="Double the enemy's Doom. Exhaust." data-i="31">
+  <img src="../img/doom_stack.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Compounded Curse</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="White Snake Dance 白蛇の舞" data-text="Innate when upgraded Cards that apply Poison apply 1 more Poison." data-i="32">
+  <img src="../img/white_snake_dance.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">White Snake Dance</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Words of Curse 祟り詞" data-text="Cards that apply Doom apply 3 4 more Doom." data-i="33">
+  <img src="../img/tatari_kotoba.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Words of Curse</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Kotodama 言霊" data-text="Apply 1 2 Doom. Draw 1 card and heal 1 HP (healing only once per turn). Reduce this card's cost by 1 (this combat)." data-i="34">
+  <img src="../img/kotodama.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Kotodama</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Sharing Life 命分け" data-text="Lose 10 HP. Another player heals 15 18 HP." data-i="35">
+  <img src="../img/inochiwake.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Sharing Life</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Death Sentence 死の宣告" data-text="Next turn, apply 42 49 Doom." data-i="36">
+  <img src="../img/death_sentence.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Death Sentence</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Layered Scales 鱗の重ね" data-text="At the end of your turn, gain 3 4 Block." data-i="37">
+  <img src="../img/layered_scales.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Layered Scales</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Coiled Stance とぐろの構え" data-text="Gain 9 12 Block, minus 3 for each card played this turn (9→6→3→0). Lose 4 Strength this turn. Retain." data-i="38">
+  <img src="../img/coiled_stance.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Coiled Stance</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="White Snake's Blessing 白蛇の加護" data-text="Gain 5 7 Plating. Heal 2 HP. Exhaust." data-i="39">
+  <img src="../img/white_snake_blessing.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">White Snake's Blessing</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Curse Bite 呪噛" data-text="Deal 6 damage, plus 5 6 for each card that applies Poison or Doom played this turn (not counting this card)." data-i="40">
+  <img src="../img/curse_bite.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Curse Bite</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Meander 蛇行" data-text="Draw 2 3 cards. Discard 1 card. Exhausts on the 2nd play (this combat; after the first play it shows &quot;Exhausts next time&quot;)." data-i="41">
+  <img src="../img/meander.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Meander</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Slip Out 脱け出る" data-text="Gain 1 Energy. Upgraded: also draw 1 card. Exhaust." data-i="42">
+  <img src="../img/slip_out.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Slip Out</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Rapid Bites 乱れ噛み" data-text="Deal 3 damage to a random enemy and apply 1 Poison. Do this 3 4 times." data-i="43">
+  <img src="../img/rapid_bites.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Rapid Bites</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Tail Sweep 薙ぎ払う尾" data-text="Deal 6 8 damage to ALL enemies. Apply 2 3 Poison to ALL enemies." data-i="44">
+  <img src="../img/tail_sweep.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tail Sweep</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Vital Strike 急所狙い" data-text="Deal 15 19 damage. If the enemy has Poison, gain 1 Energy." data-i="45">
+  <img src="../img/vital_strike.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Vital Strike</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Gohei Sweep 大幣払い" data-text="Gain 2 Block. Deal 3 5 damage and draw 1 card. Do this twice. (Two hits of one attack, so Vigor applies to both.)" data-i="46">
+  <img src="../img/gohei_sweep.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Gohei Sweep</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Spreading Defilement 蔓延る穢れ" data-text="Apply Doom to ALL enemies equal to their own Poison (Poison does not decrease). Exhaust. Upgraded: no Exhaust." data-i="47">
+  <img src="../img/curse_contagion.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Spreading Defilement</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Prayer 祈祷" data-text="Gain 8 11 Block. Draw 1 card. Give a card in your hand Ethereal." data-i="48">
+  <img src="../img/prayer.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Prayer</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Half-Open Eyes 半眼" data-text="This turn, cards that apply Poison apply 1 more Poison, and cards that apply Doom apply 3 more Doom. Retain when upgraded" data-i="49">
+  <img src="../img/half_open_eyes.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Half-Open Eyes</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Ambush 待ち伏せ" data-text="Gain 7 9 Block. Next turn, draw 2 cards and gain 2 Vigor." data-i="50">
+  <img src="../img/ambush.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Ambush</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Misogi 禊" data-text="Exhaust up to 2 3 Status or Curse cards in your hand. Heal 2 HP for each. Retain." data-i="51">
+  <img src="../img/misogi.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Misogi</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Seal Carving 呪印刻み" data-text="Choose a card in your hand and give it Curse Seal (whenever it is played, apply 1 Doom to a random enemy). Upgraded: gives Venom Curse Seal instead (1 Doom and 1 Poison). Seals last only this combat. Giving another seal raises the amount. Cannot be given to Powers. Exhaust." data-i="52">
+  <img src="../img/seal_carving.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Seal Carving</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Venom Gland 毒腺" data-text="Whenever you play a card that applies Poison or Doom, apply 1 Poison to a random enemy." data-i="53">
+  <img src="../img/venom_gland.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Gland</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Kagura 神楽" data-text="Every time you play 3 cards that apply Poison or Doom, draw 1 card." data-i="54">
+  <img src="../img/kagura.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Kagura</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Curse Return 呪い返し" data-text="Whenever you are attacked, apply 3 4 Doom to the attacker." data-i="55">
+  <img src="../img/curse_return.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Curse Return</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Curse Chain 呪いの連鎖" data-text="Whenever an enemy dies to Doom, apply 16 19 Doom to ALL other enemies." data-i="56">
+  <img src="../img/curse_chain.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Curse Chain</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Corrode 浸蝕" data-text="Apply 3 5 Poison. Draw 1 card." data-i="57">
+  <img src="../img/corrode.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Corrode</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="skill" data-name="Grudge 怨念" data-text="Apply 9 11 Doom 3 times." data-i="58">
+  <img src="../img/grudge.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Grudge</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Cursed Venom Fang 呪毒の牙" data-text="Deal 4 6 damage. Apply 3 4 Poison and 7 9 Doom." data-i="59">
+  <img src="../img/cursed_venom_fang.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Cursed Venom Fang</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="power" data-name="Aramitama 荒魂" data-text="Whenever you heal HP, gain 1 2 Strength this turn." data-i="60">
+  <img src="../img/aramitama.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Aramitama</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="uncommon" data-type="attack" data-name="Wraith Claw 怨霊の爪" data-text="Deal 4 6 damage. If the enemy has Doom, apply 12 15 Doom." data-i="61">
+  <img src="../img/wraith_claw.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Wraith Claw</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button></div></section><section class="sec" data-sec="rare"><h2>Rare (24)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Century Curse 百年の祟り" data-text="Apply 40 55 Doom. Exhaust." data-i="62">
+  <img src="../img/century_curse.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Century Curse</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 3</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Poison Curse 毒の祟り" data-text="Remove all Poison from an enemy. Apply 3 times that much Doom. Retain when upgraded" data-i="63">
+  <img src="../img/poison_curse.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Poison Curse</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Serpent Glare 蛇睨み" data-text="Stun the enemy. Exhaust." data-i="64">
+  <img src="../img/serpent_glare.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Serpent Glare</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 4</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Venom Avatar 蛇毒の化身" data-text="Cards that apply Poison apply 1.5x Upgraded: 2x Poison (rounded down)." data-i="65">
+  <img src="../img/venom_avatar.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Avatar</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Jusatsu 呪殺" data-text="Apply 16 19 Doom. If the enemy's Doom is at least its HP, kill it." data-i="66">
+  <img src="../img/jusatsu.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Jusatsu</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="attack" data-name="Serpent God's Jaw 蛇神の顎" data-text="Deal 8 13 damage. Multiply the enemy's Poison by 1.5 (rounded down). Then remove all of its Doom and apply Poison equal to 1/3 of it (rounded down). Exhaust." data-i="67">
+  <img src="../img/serpent_god_jaw.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Serpent God's Jaw</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="attack" data-name="White Snake Flash 白蛇の一閃" data-text="Deal 6 8 damage. If the enemy has both Poison and Doom, deal triple damage (tripled after Strength and other bonuses)." data-i="68">
+  <img src="../img/white_snake_flash.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">White Snake Flash</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="attack" data-name="Great Purification 大祓" data-text="Deal 14 18 damage to ALL enemies. Remove your Weak, Vulnerable and Frail." data-i="69">
+  <img src="../img/oharae.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Great Purification</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Serpent's Embrace 蛇の抱擁" data-text="Gain 3 6 Block, plus Block equal to one third of the total Doom on ALL enemies (rounded down). In multiplayer, only the Doom part is divided by the number of players who use Doom (The Serpent Miko and the Necrobinder)." data-i="70">
+  <img src="../img/serpent_embrace.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Serpent's Embrace</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Scale Armor 鱗の鎧" data-text="At the start of your turn, keep one third Upgraded: half of your Block (rounded down) instead of losing it all." data-i="71">
+  <img src="../img/scale_armor.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Scale Armor</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Staff of Asclepius アスクレピオスの杖" data-text="Heal HP equal to 1/2 of the total Poison on ALL enemies (rounded down). In multiplayer, this is divided by the number of players who use Poison (The Serpent Miko and the Silent). Exhaust." data-i="72">
+  <img src="../img/asclepius_staff.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Staff of Asclepius</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 3</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Venom Rush 毒走り" data-text="Trigger the Poison on ALL enemies 1 2 times now (Poison does not decrease)." data-i="73">
+  <img src="../img/venom_rush.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Venom Rush</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Katashiro 形代" data-text="Remove 1/4 of this enemy's Doom (rounded down). Heal HP equal to half the amount removed Upgraded: the full amount. Exhaust." data-i="74">
+  <img src="../img/katashiro.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Katashiro</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Possessed by Curse 祟り憑き" data-text="Your attacks deal extra damage to enemies with Doom, equal to 1/16 1/12 of their Doom (rounded down) per hit." data-i="75">
+  <img src="../img/tatari_tsuki.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Possessed by Curse</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="attack" data-name="Ushi no Koku Mairi 丑の刻参り" data-text="Deal 2 damage and apply 3 Doom. Do this 5 7 times." data-i="76">
+  <img src="../img/ushi_no_koku_mairi.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Ushi no Koku Mairi</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Yin and Yang 陰陽" data-text="Whenever an enemy with Doom loses HP from Poison, it gains Doom equal to half the HP lost (rounded down)." data-i="77">
+  <img src="../img/inyou.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Yin and Yang</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Curse and Venom as One 呪毒一体" data-text="Enemies with both Poison and Doom die to Doom as soon as their Poison plus Doom reaches their HP." data-i="78">
+  <img src="../img/judoku_ittai.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Curse and Venom as One</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 3</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Rite of the Poison Cup 毒杯の儀" data-text="Lose 6 3 HP. At the start of your turn, gain 1 Energy, draw 1 additional card and apply 3 Poison to yourself. You lose half as much HP from Poison. Whenever your Poison triggers, apply that much Poison to ALL enemies." data-i="79">
+  <img src="../img/dokuhai_no_gi.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Rite of the Poison Cup</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="attack" data-name="Swarming Fangs 群蛇乱牙" data-text="Deal 7 damage and gain 4 Block. Add a Nibble and a Tongue Tip into your hand Upgraded: upgraded ones. Ethereal." data-i="80">
+  <img src="../img/gunjaranga.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Swarming Fangs</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Twin Head 双頭" data-text="Lose one third Upgraded: a quarter of your current HP (rounded down). Each turn, the first card you play that applies Poison and the first card you play that applies Doom are each played an extra time." data-i="81">
+  <img src="../img/twin_head.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Twin Head</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Kamioroshi 神降ろし" data-text="This turn, cards that apply Poison or Doom cost 0. Draw 2 3 cards. Exhaust." data-i="82">
+  <img src="../img/kamioroshi.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Kamioroshi</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Thousand Hands Dance 千手の舞" data-text="Whenever you play a 0-cost card, draw 1 card (up to 3 times per turn)." data-i="83">
+  <img src="../img/thousand_hands.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Thousand Hands Dance</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="power" data-name="Tatari-gami 祟り神" data-text="At the start of your turn, apply 8 11 Doom to ALL enemies. Gain 1 Buffer." data-i="84">
+  <img src="../img/tatari_god.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Tatari-gami</span>
+  <span class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 3</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="rare" data-type="skill" data-name="Great Prayer 大祈祷" data-text="Gain 7 9 Block. Choose 2 cards in your draw pile to Exhaust." data-i="85">
+  <img src="../img/great_prayer.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Great Prayer</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></span>
+</button></div></section><section class="sec" data-sec="ancient"><h2>Ancient (2)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="ancient" data-type="skill" data-name="Great Tatari 大祟り" data-text="Apply 7 9 Doom 3 times. Innate." data-i="86">
+  <img src="../img/great_tatari.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Great Tatari</span>
+  <span class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></span>
+</button>
+<button type="button" class="card tile" data-rarity="ancient" data-type="attack" data-name="Yamata no Orochi 八岐大蛇" data-text="Deal 2 3 damage to an enemy and apply 1 Poison. Do this 8 times. (What Venomous Snake turns into through an Ancient's relic.)" data-i="87">
+  <img src="../img/yamata.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Yamata no Orochi</span>
+  <span class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></span>
+</button></div></section><section class="sec" data-sec="status"><h2>Status (1)</h2><div class="grid">
+<button type="button" class="card tile" data-rarity="status" data-type="other" data-name="Shed Skin 蛇の抜け殻" data-text="Unplayable." data-i="88">
+  <img src="../img/shed_skin.png" alt="" loading="lazy" width="250" height="190">
+  <span class="tname">Shed Skin</span>
+  <span class="meta"><span class="tag t-other">Status</span></span>
+</button></div></section>
+<p class="foot"></p>
+</div>
+<dialog id="dlg" aria-label="Card details">
+  <div class="big">
+    <img id="dimg" alt="" width="600" height="456">
+    <div class="bigbody"><h3 id="dname"></h3><p class="meta" id="dmeta"></p><p class="fx" id="dfx"></p></div>
+    <div class="nav"><button type="button" id="dprev">← Prev</button><button type="button" id="dclose">Close</button><button type="button" id="dnext">Next →</button></div>
+  </div>
+</dialog>
+<script>
+var CARDS=[{"name":"Strike","big":"../img/l/strike_snake_miko.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">3 in starting deck\u003c/span>\u003cspan class=\"note\">Basic\u003c/span>","fx":"Deal 6 \u003cspan class=\"up\">(9)\u003c/span> damage.","tall":false},{"name":"Defend","big":"../img/l/defend_snake_miko.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">5 in starting deck\u003c/span>\u003cspan class=\"note\">Basic\u003c/span>","fx":"Gain 5 \u003cspan class=\"up\">(8)\u003c/span> Block.","tall":false},{"name":"Venomous Snake","big":"../img/l/venom_fang.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Basic\u003c/span>","fx":"Deal 3 \u003cspan class=\"up\">(5)\u003c/span> damage.\u003cbr>Apply 4 \u003cspan class=\"up\">(5)\u003c/span> Poison.","tall":false},{"name":"Tatari","big":"../img/l/tatari.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Basic\u003c/span>","fx":"Apply 6 \u003cspan class=\"up\">(8)\u003c/span> Doom twice.","tall":false},{"name":"Poison Mist","big":"../img/l/poison_mist.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Apply 3 \u003cspan class=\"up\">(4)\u003c/span> Poison to ALL enemies.","tall":false},{"name":"Dripping Venom","big":"../img/l/dripping_venom.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Apply 5 \u003cspan class=\"up\">(7)\u003c/span> Poison.","tall":false},{"name":"Juso","big":"../img/l/juso.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Apply 14 \u003cspan class=\"up\">(18)\u003c/span> Doom.","tall":false},{"name":"Grudge Fang","big":"../img/l/grudge_fang.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 5 \u003cspan class=\"up\">(7)\u003c/span> damage.\u003cbr>Apply 8 \u003cspan class=\"up\">(10)\u003c/span> Doom.","tall":false},{"name":"Nibble","big":"../img/l/nibble.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 2 \u003cspan class=\"up\">(3)\u003c/span> damage.\u003cbr>Apply 1 \u003cspan class=\"up\">(2)\u003c/span> Poison.","tall":false},{"name":"Petty Curse","big":"../img/l/petty_curse.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Apply 7 \u003cspan class=\"up\">(9)\u003c/span> Doom.","tall":false},{"name":"Coil","big":"../img/l/coil.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Gain 9 \u003cspan class=\"up\">(11)\u003c/span> Block.","tall":false},{"name":"Poison Needle","big":"../img/l/poison_needle.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 6 \u003cspan class=\"up\">(8)\u003c/span> damage.\u003cbr>If the enemy has Poison, apply 4 \u003cspan class=\"up\">(5)\u003c/span> Poison.","tall":false},{"name":"Forked Tongue","big":"../img/l/forked_tongue.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 1 damage and apply 2 \u003cspan class=\"up\">(3)\u003c/span> Poison twice.","tall":false},{"name":"Cursed Whisper","big":"../img/l/cursed_whisper.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Apply 9 \u003cspan class=\"up\">(11)\u003c/span> Doom to ALL enemies.","tall":false},{"name":"Constrict","big":"../img/l/constrict.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 7 \u003cspan class=\"up\">(9)\u003c/span> damage.\u003cbr>If the enemy's Doom is at least half its HP, deal 7 \u003cspan class=\"up\">(9)\u003c/span> damage again.","tall":false},{"name":"Triple Strike","big":"../img/l/triple_strike.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 3 \u003cspan class=\"up\">(4)\u003c/span> damage 3 times.\u003cbr>(Strike)","tall":false},{"name":"Raise Scales","big":"../img/l/raise_scales.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Gain 2 Dexterity this turn.\u003cbr>Gain 6 \u003cspan class=\"up\">(9)\u003c/span> Block.","tall":false},{"name":"Venom Veil","big":"../img/l/venom_veil.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Gain 5 \u003cspan class=\"up\">(7)\u003c/span> Block.\u003cbr>Apply 2 \u003cspan class=\"up\">(3)\u003c/span> Poison to a random enemy.","tall":false},{"name":"Binding Wall","big":"../img/l/binding_wall.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Gain 6 \u003cspan class=\"up\">(7)\u003c/span> Block.\u003cbr>Apply 6 \u003cspan class=\"up\">(8)\u003c/span> Doom.","tall":false},{"name":"Tail Strike","big":"../img/l/tail_strike.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal 2 \u003cspan class=\"up\">(3)\u003c/span> damage.\u003cbr>Gain 4 \u003cspan class=\"up\">(5)\u003c/span> Vigor.","tall":false},{"name":"Shrine Garb","big":"../img/l/shrine_garb.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Gain 2 \u003cspan class=\"up\">(4)\u003c/span> Block.\u003cbr>If any enemy has Doom, gain 3 more Block.","tall":false},{"name":"Tongue Tip","big":"../img/l/tongue_tip.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Draw 1 card.\u003cbr>Apply 1 \u003cspan class=\"up\">(2)\u003c/span> Poison to a random enemy.","tall":false},{"name":"Serpent Eye","big":"../img/l/serpent_eye.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Draw 2 \u003cspan class=\"up\">(3)\u003c/span> cards.\u003cbr>Upgrade a card in your hand that applies Poison or Doom.","tall":false},{"name":"Venom Bite","big":"../img/l/venom_bite.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003cspan class=\"up\"> (1)\u003c/span>\u003c/span>\u003cspan class=\"note\">Common\u003c/span>","fx":"Deal damage equal to the enemy's Poison (Poison does not decrease).\u003cbr>Shows the actual damage in combat.","tall":false},{"name":"Molt","big":"../img/l/molt.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Heal 3 \u003cspan class=\"up\">(5)\u003c/span> HP.\u003cbr>Raise your Max HP by 1.\u003cbr>Shuffle a Shed Skin into your draw pile.\u003cbr>Exhaust.","tall":false},{"name":"Venom Circulation","big":"../img/l/venom_circulation.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"At the start of your turn, apply 1 Poison to a random enemy 4 \u003cspan class=\"up\">(5)\u003c/span> times.","tall":false},{"name":"Scale Guard","big":"../img/l/scale_guard.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Whenever you play a card that applies Poison or Doom, gain 2 \u003cspan class=\"up\">(3)\u003c/span> Block.","tall":false},{"name":"Swallow","big":"../img/l/swallow.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 9 \u003cspan class=\"up\">(12)\u003c/span> damage plus half of the enemy's Doom (rounded down).\u003cbr>Shows the actual damage in combat.","tall":false},{"name":"Tongue Flick","big":"../img/l/tongue_flick.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Draw 2 \u003cspan class=\"up\">(3)\u003c/span> cards.\u003cbr>The next card you play this turn that applies Poison or Doom costs 0.","tall":false},{"name":"Venom Spread","big":"../img/l/venom_spread.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply 2 \u003cspan class=\"up\">(4)\u003c/span> Poison.\u003cbr>Apply Poison equal to this enemy's Poison to ALL other enemies.","tall":false},{"name":"Neurotoxin","big":"../img/l/neurotoxin.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply 12 \u003cspan class=\"up\">(15)\u003c/span> Poison.","tall":false},{"name":"Compounded Curse","big":"../img/l/doom_stack.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003cspan class=\"up\"> (1)\u003c/span>\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Double the enemy's Doom.\u003cbr>Exhaust.","tall":false},{"name":"White Snake Dance","big":"../img/l/white_snake_dance.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"\u003cspan class=\"up\">(Innate when upgraded)\u003c/span>\u003cbr>Cards that apply Poison apply 1 more Poison.","tall":false},{"name":"Words of Curse","big":"../img/l/tatari_kotoba.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Cards that apply Doom apply 3 \u003cspan class=\"up\">(4)\u003c/span> more Doom.","tall":false},{"name":"Kotodama","big":"../img/l/kotodama.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply 1 \u003cspan class=\"up\">(2)\u003c/span> Doom.\u003cbr>Draw 1 card and heal 1 HP (healing only once per turn).\u003cbr>Reduce this card's cost by 1 (this combat).","tall":false},{"name":"Sharing Life","big":"../img/l/inochiwake.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Multiplayer only\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Lose 10 HP.\u003cbr>Another player heals 15 \u003cspan class=\"up\">(18)\u003c/span> HP.","tall":false},{"name":"Death Sentence","big":"../img/l/death_sentence.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Next turn, apply 42 \u003cspan class=\"up\">(49)\u003c/span> Doom.","tall":false},{"name":"Layered Scales","big":"../img/l/layered_scales.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"At the end of your turn, gain 3 \u003cspan class=\"up\">(4)\u003c/span> Block.","tall":false},{"name":"Coiled Stance","big":"../img/l/coiled_stance.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 9 \u003cspan class=\"up\">(12)\u003c/span> Block, minus 3 for each card played this turn (9→6→3→0).\u003cbr>Lose 4 Strength this turn.\u003cbr>Retain.","tall":false},{"name":"White Snake's Blessing","big":"../img/l/white_snake_blessing.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 5 \u003cspan class=\"up\">(7)\u003c/span> Plating.\u003cbr>Heal 2 HP.\u003cbr>Exhaust.","tall":false},{"name":"Curse Bite","big":"../img/l/curse_bite.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 6 damage, plus 5 \u003cspan class=\"up\">(6)\u003c/span> for each card that applies Poison or Doom played this turn (not counting this card).","tall":false},{"name":"Meander","big":"../img/l/meander.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Draw 2 \u003cspan class=\"up\">(3)\u003c/span> cards.\u003cbr>Discard 1 card.\u003cbr>Exhausts on the 2nd play (this combat; after the first play it shows &quot;Exhausts next time&quot;).","tall":false},{"name":"Slip Out","big":"../img/l/slip_out.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 1 Energy. \u003cspan class=\"up\">(Upgraded: also draw 1 card.)\u003c/span>\u003cbr>Exhaust.","tall":false},{"name":"Rapid Bites","big":"../img/l/rapid_bites.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 3 damage to a random enemy and apply 1 Poison. Do this 3 \u003cspan class=\"up\">(4)\u003c/span> times.","tall":false},{"name":"Tail Sweep","big":"../img/l/tail_sweep.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 6 \u003cspan class=\"up\">(8)\u003c/span> damage to ALL enemies.\u003cbr>Apply 2 \u003cspan class=\"up\">(3)\u003c/span> Poison to ALL enemies.","tall":false},{"name":"Vital Strike","big":"../img/l/vital_strike.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 15 \u003cspan class=\"up\">(19)\u003c/span> damage.\u003cbr>If the enemy has Poison, gain 1 Energy.","tall":false},{"name":"Gohei Sweep","big":"../img/l/gohei_sweep.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 2 Block.\u003cbr>Deal 3 \u003cspan class=\"up\">(5)\u003c/span> damage and draw 1 card. Do this twice.\u003cbr>(Two hits of one attack, so Vigor applies to both.)","tall":false},{"name":"Spreading Defilement","big":"../img/l/curse_contagion.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply Doom to ALL enemies equal to their own Poison (Poison does not decrease).\u003cbr>Exhaust. \u003cspan class=\"up\">(Upgraded: no Exhaust.)\u003c/span>","tall":false},{"name":"Prayer","big":"../img/l/prayer.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 8 \u003cspan class=\"up\">(11)\u003c/span> Block.\u003cbr>Draw 1 card.\u003cbr>Give a card in your hand Ethereal.","tall":false},{"name":"Half-Open Eyes","big":"../img/l/half_open_eyes.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 0\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"This turn, cards that apply Poison apply 1 more Poison, and cards that apply Doom apply 3 more Doom.\u003cbr>\u003cspan class=\"up\">(Retain when upgraded)\u003c/span>","tall":false},{"name":"Ambush","big":"../img/l/ambush.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Gain 7 \u003cspan class=\"up\">(9)\u003c/span> Block.\u003cbr>Next turn, draw 2 cards and gain 2 Vigor.","tall":false},{"name":"Misogi","big":"../img/l/misogi.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Exhaust up to 2 \u003cspan class=\"up\">(3)\u003c/span> Status or Curse cards in your hand.\u003cbr>Heal 2 HP for each.\u003cbr>Retain.","tall":false},{"name":"Seal Carving","big":"../img/l/seal_carving.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Choose a card in your hand and give it Curse Seal (whenever it is played, apply 1 Doom to a random enemy). \u003cspan class=\"up\">(Upgraded: gives Venom Curse Seal instead (1 Doom and 1 Poison).)\u003c/span>\u003cbr>Seals last only this combat. Giving another seal raises the amount. Cannot be given to Powers.\u003cbr>Exhaust.","tall":false},{"name":"Venom Gland","big":"../img/l/venom_gland.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003cspan class=\"up\"> (0)\u003c/span>\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Whenever you play a card that applies Poison or Doom, apply 1 Poison to a random enemy.","tall":false},{"name":"Kagura","big":"../img/l/kagura.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003cspan class=\"up\"> (0)\u003c/span>\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Every time you play 3 cards that apply Poison or Doom, draw 1 card.","tall":false},{"name":"Curse Return","big":"../img/l/curse_return.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Whenever you are attacked, apply 3 \u003cspan class=\"up\">(4)\u003c/span> Doom to the attacker.","tall":false},{"name":"Curse Chain","big":"../img/l/curse_chain.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Whenever an enemy dies to Doom, apply 16 \u003cspan class=\"up\">(19)\u003c/span> Doom to ALL other enemies.","tall":false},{"name":"Corrode","big":"../img/l/corrode.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply 3 \u003cspan class=\"up\">(5)\u003c/span> Poison.\u003cbr>Draw 1 card.","tall":false},{"name":"Grudge","big":"../img/l/grudge.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Apply 9 \u003cspan class=\"up\">(11)\u003c/span> Doom 3 times.","tall":false},{"name":"Cursed Venom Fang","big":"../img/l/cursed_venom_fang.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 4 \u003cspan class=\"up\">(6)\u003c/span> damage.\u003cbr>Apply 3 \u003cspan class=\"up\">(4)\u003c/span> Poison and 7 \u003cspan class=\"up\">(9)\u003c/span> Doom.","tall":false},{"name":"Aramitama","big":"../img/l/aramitama.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Whenever you heal HP, gain 1 \u003cspan class=\"up\">(2)\u003c/span> Strength this turn.","tall":false},{"name":"Wraith Claw","big":"../img/l/wraith_claw.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Uncommon\u003c/span>","fx":"Deal 4 \u003cspan class=\"up\">(6)\u003c/span> damage.\u003cbr>If the enemy has Doom, apply 12 \u003cspan class=\"up\">(15)\u003c/span> Doom.","tall":false},{"name":"Century Curse","big":"../img/l/century_curse.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 3\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Apply 40 \u003cspan class=\"up\">(55)\u003c/span> Doom.\u003cbr>Exhaust.","tall":false},{"name":"Poison Curse","big":"../img/l/poison_curse.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Remove all Poison from an enemy. Apply 3 times that much Doom.\u003cbr>\u003cspan class=\"up\">(Retain when upgraded)\u003c/span>","tall":false},{"name":"Serpent Glare","big":"../img/l/serpent_glare.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 4\u003cspan class=\"up\"> (3)\u003c/span>\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Stun the enemy.\u003cbr>Exhaust.","tall":false},{"name":"Venom Avatar","big":"../img/l/venom_avatar.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Cards that apply Poison apply 1.5x \u003cspan class=\"up\">(Upgraded: 2x)\u003c/span> Poison (rounded down).","tall":false},{"name":"Jusatsu","big":"../img/l/jusatsu.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Apply 16 \u003cspan class=\"up\">(19)\u003c/span> Doom.\u003cbr>If the enemy's Doom is at least its HP, kill it.","tall":false},{"name":"Serpent God's Jaw","big":"../img/l/serpent_god_jaw.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Deal 8 \u003cspan class=\"up\">(13)\u003c/span> damage.\u003cbr>Multiply the enemy's Poison by 1.5 (rounded down).\u003cbr>Then remove all of its Doom and apply Poison equal to 1/3 of it (rounded down). Exhaust.","tall":false},{"name":"White Snake Flash","big":"../img/l/white_snake_flash.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Deal 6 \u003cspan class=\"up\">(8)\u003c/span> damage.\u003cbr>If the enemy has both Poison and Doom, deal triple damage (tripled after Strength and other bonuses).","tall":false},{"name":"Great Purification","big":"../img/l/oharae.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Deal 14 \u003cspan class=\"up\">(18)\u003c/span> damage to ALL enemies.\u003cbr>Remove your Weak, Vulnerable and Frail.","tall":false},{"name":"Serpent's Embrace","big":"../img/l/serpent_embrace.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Gain 3 \u003cspan class=\"up\">(6)\u003c/span> Block, plus Block equal to one third of the total Doom on ALL enemies (rounded down).\u003cbr>In multiplayer, only the Doom part is divided by the number of players who use Doom (The Serpent Miko and the Necrobinder).","tall":false},{"name":"Scale Armor","big":"../img/l/scale_armor.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"At the start of your turn, keep one third \u003cspan class=\"up\">(Upgraded: half)\u003c/span> of your Block (rounded down) instead of losing it all.","tall":false},{"name":"Staff of Asclepius","big":"../img/l/asclepius_staff.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 3\u003cspan class=\"up\"> (2)\u003c/span>\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Heal HP equal to 1/2 of the total Poison on ALL enemies (rounded down). In multiplayer, this is divided by the number of players who use Poison (The Serpent Miko and the Silent).\u003cbr>Exhaust.","tall":false},{"name":"Venom Rush","big":"../img/l/venom_rush.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Trigger the Poison on ALL enemies 1 \u003cspan class=\"up\">(2)\u003c/span> times now (Poison does not decrease).","tall":false},{"name":"Katashiro","big":"../img/l/katashiro.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Remove 1/4 of this enemy's Doom (rounded down). Heal HP equal to half the amount removed \u003cspan class=\"up\">(Upgraded: the full amount)\u003c/span>.\u003cbr>Exhaust.","tall":false},{"name":"Possessed by Curse","big":"../img/l/tatari_tsuki.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Your attacks deal extra damage to enemies with Doom, equal to 1/16 \u003cspan class=\"up\">(1/12)\u003c/span> of their Doom (rounded down) per hit.","tall":false},{"name":"Ushi no Koku Mairi","big":"../img/l/ushi_no_koku_mairi.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Deal 2 damage and apply 3 Doom. Do this 5 \u003cspan class=\"up\">(7)\u003c/span> times.","tall":false},{"name":"Yin and Yang","big":"../img/l/inyou.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003cspan class=\"up\"> (0)\u003c/span>\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Whenever an enemy with Doom loses HP from Poison, it gains Doom equal to half the HP lost (rounded down).","tall":false},{"name":"Curse and Venom as One","big":"../img/l/judoku_ittai.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 3\u003cspan class=\"up\"> (2)\u003c/span>\u003c/span>\u003cspan class=\"note\">Solo only\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Enemies with both Poison and Doom die to Doom as soon as their Poison plus Doom reaches their HP.","tall":false},{"name":"Rite of the Poison Cup","big":"../img/l/dokuhai_no_gi.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Lose 6 \u003cspan class=\"up\">(3)\u003c/span> HP.\u003cbr>At the start of your turn, gain 1 Energy, draw 1 additional card and apply 3 Poison to yourself.\u003cbr>You lose half as much HP from Poison.\u003cbr>Whenever your Poison triggers, apply that much Poison to ALL enemies.","tall":false},{"name":"Swarming Fangs","big":"../img/l/gunjaranga.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Deal 7 damage and gain 4 Block.\u003cbr>Add a Nibble and a Tongue Tip into your hand \u003cspan class=\"up\">(Upgraded: upgraded ones)\u003c/span>.\u003cbr>Ethereal.","tall":false},{"name":"Twin Head","big":"../img/l/twin_head.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Lose one third \u003cspan class=\"up\">(Upgraded: a quarter)\u003c/span> of your current HP (rounded down).\u003cbr>Each turn, the first card you play that applies Poison and the first card you play that applies Doom are each played an extra time.","tall":false},{"name":"Kamioroshi","big":"../img/l/kamioroshi.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"This turn, cards that apply Poison or Doom cost 0.\u003cbr>Draw 2 \u003cspan class=\"up\">(3)\u003c/span> cards. Exhaust.","tall":false},{"name":"Thousand Hands Dance","big":"../img/l/thousand_hands.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 1\u003cspan class=\"up\"> (0)\u003c/span>\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Whenever you play a 0-cost card, draw 1 card (up to 3 times per turn).","tall":false},{"name":"Tatari-gami","big":"../img/l/tatari_god.jpg","meta":"\u003cspan class=\"tag t-power\">Power\u003c/span>\u003cspan class=\"tag\">Cost 3\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"At the start of your turn, apply 8 \u003cspan class=\"up\">(11)\u003c/span> Doom to ALL enemies.\u003cbr>Gain 1 Buffer.","tall":false},{"name":"Great Prayer","big":"../img/l/great_prayer.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 2\u003c/span>\u003cspan class=\"note\">Rare\u003c/span>","fx":"Gain 7 \u003cspan class=\"up\">(9)\u003c/span> Block.\u003cbr>Choose 2 cards in your draw pile to Exhaust.","tall":false},{"name":"Great Tatari","big":"../img/l/great_tatari.jpg","meta":"\u003cspan class=\"tag t-skill\">Skill\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Ancient\u003c/span>","fx":"Apply 7 \u003cspan class=\"up\">(9)\u003c/span> Doom 3 times.\u003cbr>Innate.","tall":true},{"name":"Yamata no Orochi","big":"../img/l/yamata.jpg","meta":"\u003cspan class=\"tag t-attack\">Attack\u003c/span>\u003cspan class=\"tag\">Cost 1\u003c/span>\u003cspan class=\"note\">Ancient\u003c/span>","fx":"Deal 2 \u003cspan class=\"up\">(3)\u003c/span> damage to an enemy and apply 1 Poison. Do this 8 times.\u003cbr>(What Venomous Snake turns into through an Ancient's relic.)","tall":true},{"name":"Shed Skin","big":"../img/l/shed_skin.jpg","meta":"\u003cspan class=\"tag t-other\">Status\u003c/span>\u003cspan class=\"note\">Status\u003c/span>","fx":"Unplayable.","tall":false}];
+(function(){
+  var st={r:"all",t:"all",q:""};
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  var secs=[].slice.call(document.querySelectorAll(".sec"));
+  function apply(){
+    var n=0,q=st.q.trim().toLowerCase();
+    cards.forEach(function(c){
+      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.toLowerCase().indexOf(q)>=0||c.dataset.text.toLowerCase().indexOf(q)>=0);
+      c.hidden=!ok; if(ok)n++;
+    });
+    secs.forEach(function(s){s.hidden=!s.querySelector(".card:not([hidden])");});
+    document.getElementById("shown").textContent=n+" cards";
+  }
+  function bind(id,key){
+    var g=document.getElementById(id);
+    g.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      st[key]=b.dataset.v;
+      [].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      apply();
+    });
+  }
+  bind("fr","r"); bind("ft","t");
+  document.getElementById("q").addEventListener("input",function(e){st.q=e.target.value;apply();});
+  apply();
+
+  var dlg=document.getElementById("dlg"),cur=-1;
+  function visible(){return cards.filter(function(c){return !c.hidden;});}
+  function show(btn){
+    var d=CARDS[+btn.dataset.i]; cur=visible().indexOf(btn);
+    var im=document.getElementById("dimg"); im.hidden=!d.big; if(d.big)im.src=d.big; im.classList.toggle("tall",!!d.tall);
+    document.getElementById("dname").textContent=d.name;
+    document.getElementById("dmeta").innerHTML=d.meta;
+    document.getElementById("dfx").innerHTML=d.fx;
+    if(!dlg.open)dlg.showModal();
+  }
+  function step(k){var v=visible(); if(!v.length)return; show(v[(cur+k+v.length)%v.length]);}
+  cards.forEach(function(c){c.addEventListener("click",function(){show(c);});});
+  document.getElementById("dprev").addEventListener("click",function(){step(-1);});
+  document.getElementById("dnext").addEventListener("click",function(){step(1);});
+  document.getElementById("dclose").addEventListener("click",function(){dlg.close();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);});
+})();
+</script>
+</body>
+</html>
